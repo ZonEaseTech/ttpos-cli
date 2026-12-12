@@ -26,7 +26,8 @@ metadata:
 | 能查哪些店、门店到期、门店基本信息、叫号屏设备、在云平台搜商户（状态、时区、设备限额） | `ttpos-shop` |
 | 系统通知、待审批提醒 | `ttpos-notice` |
 | 税票、PP.30 销项税 | `ttpos-tax` |
-| 桌台、门店配置、支付方式、打印模板 | `ttpos-desk`、`ttpos-setting`、`ttpos-payment-method`、`ttpos-printer` |
+| 桌台、门店配置、支付方式 | `ttpos-desk`、`ttpos-setting`、`ttpos-payment-method` |
+| 打印机：新打印机配好、改 IP、档口换打印机、收银小票打印机；打印模板 | `ttpos-printer` |
 | 员工、角色、权限、谁改了什么（操作日志） | `ttpos-staff` |
 | 环境出问题 | `ttpos-doctor` |
 
@@ -99,6 +100,7 @@ ttpos shop alias <名称> <uuid>     # 设别名（不能纯数字），只存�
 |---|---|---|---|
 | 商户账号 | `ttpos auth login` | 门店到期以外的所有命令 | 30 天 |
 | 云平台账号 | `ttpos auth login --cloud` | `ttpos cloud shop list/get`（全部商户的搜索、状态、限额）和 `ttpos shop expiry` | 10 小时，不能续期，过期重新登录 |
+| 老后台（同一个商户账号） | `ttpos auth login --legacy` | 打印机、档口、收银小票打印机（`ttpos printer device/station/receipt/change`） | 10 小时，不能续期；一个账号只对应它自己那家门店 |
 
 - 用户只问门店到期或在云平台找商户，直接运行 `ttpos shop expiry` 或 `ttpos cloud shop list`。不要先跑 `auth status`、`doctor`、`shop list`，也不要让他登录商户账号。
 - 两个账号可以同时登录，互不影响。常见用法：先 `ttpos cloud shop list --keyword <名称>` 找到商户的 `company_uuid`，再用商户账号 `ttpos order list --shop <company_uuid>` 查订单。商户账号也登录时，搜索结果带 `merchant_access`：`true` 才能继续用 `--shop` 查；`false` 说明当前商户账号没有这家店的权限，CLI 不能绕过，如实告诉用户。

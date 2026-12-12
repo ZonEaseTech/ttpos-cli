@@ -17,6 +17,22 @@ TTPOS CLI（`@ttpos/cli`）每个版本的变更都记在这里，最新的在�
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-12
+
+### Added
+
+- 打印机配置（老后台）：客户加了一台打印机，一句话配好。`ttpos printer change add --name 厨房2 --ip 192.168.1.50 --station 热菜 --receipt 前台` 生成改动单，一次完成新增打印机、配到档口、设为收银小票打印机；`ttpos printer change edit` 改 IP、名称、端口、联数（例如换了路由器）；`ttpos printer change bind` 把已有打印机配到档口或收银机、顶替坏掉的旧打印机。和改价、上下架一样：先预览，`ttpos change apply <编号> --yes` 执行，执行前核对现值、保存后读回核对，`ttpos change undo` 撤回（新增的打印机保留）。支持局域网打印机（芯烨、Codesoft、商米局域网）；云打印机要填密钥，仍在老后台添加。
+- 查看打印机、档口和收银小票打印机：`ttpos printer device list`、`ttpos printer device options`（收银机扫到的局域网打印机 IP）、`ttpos printer station list`、`ttpos printer receipt list`。云打印机的密钥显示为 `***`。
+- 老后台登录：`ttpos auth login --legacy`。用同一个商户账号单独登录（有验证码），10 小时有效；一个账号只对应它自己那家门店。`ttpos auth status` 显示老后台登录的门店和到期时间，`ttpos auth logout --legacy` 登出。
+
+### Security
+
+- Go 升到 1.27.5、网络库升到 x/net v0.64.0，修复标准库网络和 JSON 解析的已知漏洞（GO-2026-7038、GO-2026-7049）。
+
+### Fixed
+
+- 没有桌面会话的 Linux（服务器、远程开发机）上，每条命令不再留下一个不退出的 dbus-daemon 后台进程：这类机器不再尝试系统钥匙串，登录凭证直接存本地 0600 文件。`TTPOS_NO_KEYRING=1` 现在对登录凭证也生效。少数以前在这类机器上把凭证存进钥匙串的，升级后要重新 `ttpos auth login`。
+
 ## [0.24.0] - 2026-11-20
 
 ### Added
